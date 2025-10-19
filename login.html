@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Entrar como</h2>
+            <div class="role-selection">
+                <a href="cliente-login.html"><button onclick="selectRole('cliente')">Cliente </button> </a>
+                <a href="funcionario-login.html"><button onclick="selectRole('funcionario')">Funcionário</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectRole(role) {
+            const form = document.getElementById("login-form");
+            form.classList.remove("hidden");
+
+            // Opcional: Armazenar o tipo de login selecionado
+            form.setAttribute("data-role", role);
+        }
+    </script>
+</body>
+</html>

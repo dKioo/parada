@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Veículo</title>
+    <link rel="stylesheet" href="add-veiculo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Adicionar Novo Veículo</h1>
+        <form action="index-funcionario.html">
+            <div>
+                <label for="nome">Nome / Modelo:</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div>
+                <label for="ano">Ano:</label>
+                <input type="text" id="ano" name="ano" required maxlength="4">
+            </div>
+
+            <div>
+                <label for="placa">Placa:</label>
+                <input type="text" id="placa" name="placa" required maxlength="7">
+            </div>
+
+            <div>
+                <label for="km">Quilometragem:</label>
+                <input type="number" id="km" name="km" required>
+            </div>
+
+            <div>
+                <label for="categoria">Categoria:</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Selecione</option>
+                    <option value="Hatch">Hatch</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Sedan">Sedan</option>
+                    <option value="Pickup">Pickup</option>
+                    <option value="Minivan">Minivan</option>
+                    <option value="Furgão">Furgão</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="imagem">Imagem do Veículo:</label>
+                <input type="file" id="imagem" name="imagem" accept="image/*" required>
+            </div>
+
+            <button type="submit">Cadastrar Veículo</button>
+        </form>
+    </div>
+</body>
+</html>

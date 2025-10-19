@@ -1,0 +1,199 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index-funcionario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>PARADA</h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="pesquisar..." class="search-input">
+                </div>
+            </div>
+             <div class="auth-section">
+                <a href="login.html" class="logout-btn">
+                    <i class="fas fa-user"></i>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="categories-section">
+                    <button class="categories-btn" onclick="toggleCategories()">
+                        <span>Categorias</span>
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </button>
+                    <a href="add-veiculo.html">
+                    <button class="add-veiculo-btn" onclick="adicionarVeiculo()">Adicionar Veículo</button>
+                    </a>
+                    <div class="categories-dropdown" id="categoriesDropdown">
+                        <ul class="categories-list">
+                            <li><a href="#" onclick="selectCategory('Hatch')">Hatch</a></li>
+                            <li><a href="#" onclick="selectCategory('SUV')">SUV</a></li>
+                            <li><a href="#" onclick="selectCategory('Sedan')">Sedan</a></li>
+                            <li><a href="#" onclick="selectCategory('Pickup')">Pickup</a></li>
+                            <li><a href="#" onclick="selectCategory('Minivan')">Minivan</a></li>
+                            <li><a href="#" onclick="selectCategory('Furgão')">Furgão</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="vehicles-grid">
+                <!-- Vehicle Card 1 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(1)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 2 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(2)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 3 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(3)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 4 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(4)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 5 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(5)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 6 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(6)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 7 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(7)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 8 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(8)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Card 9 -->
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <span class="image-placeholder">Veículo</span>
+                    </div>
+                    <div class="card-content">
+                        <button class="choose-btn" onclick="chooseVehicle(9)">ESCOLHER</button>
+                        <div class="price-placeholder">
+                            <span>Preço</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function toggleCategories() {
+            const dropdown = document.getElementById('categoriesDropdown');
+            const icon = document.querySelector('.dropdown-icon');
+            
+            dropdown.classList.toggle('show');
+            icon.classList.toggle('rotated');
+        }
+        // Fecha o dropdown se clicar fora dele
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('categoriesDropdown');
+            const button = document.querySelector('.categories-btn');
+            
+            if (!button.contains(event.target)) {
+                dropdown.classList.remove('show');
+                document.querySelector('.dropdown-icon').classList.remove('rotated');
+            }
+        });
+    </script>
+</body>
+</html>

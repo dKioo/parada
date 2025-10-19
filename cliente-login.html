@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Cliente</title>
+  <link rel="stylesheet" href="cliente-login.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+</head>
+<body>
+
+  <form onsubmit="logarCliente(event)">
+    <div class="login-container">
+      <h2>Login do Cliente</h2>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required />
+      </div>
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required maxlength="12"/>
+      </div>
+      <button type="submit" class="btn-login">Entrar</button>
+      <div class="register-link">
+        <p>Não tem uma conta? <a href="cadastro-cliente.html">Cadastre-se aqui</a></p>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    async function logarCliente(event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value;
+      const senha = document.getElementById('senha').value;
+
+      const response = await fetch('http://localhost:3000/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, senha })
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        window.location.href = 'index.html';
+      } else {
+        alert('Usuário não cadastrado ou senha incorreta. Por favor, tente novamente ou cadastre-se.');
+      }
+    }
+    localStorage.setItem('usuarioLogado', 'true');
+  </script>
+
+</body>
+</html>
