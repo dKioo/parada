@@ -1,9 +1,11 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Veículos</title>
 </head>
 <body>
     <!-- Header -->
@@ -21,7 +23,7 @@
             <div class="auth-section">
                 <a href="login.html" class="login-btn">
                    <i class="fas fa-user"></i>
-                    <span>Entrar</span>
+                   <span>Entrar</span>
                 </a>
             </div>
         </div>
@@ -52,123 +54,8 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <div class="vehicles-grid">
-                <!-- Vehicle Card 1 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(1)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 2 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(2)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 3 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(3)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 4 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(4)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 5 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(5)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 6 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(6)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 7 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(7)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 8 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(8)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 9 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(9)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="vehicles-grid" id="vehiclesGrid">
+                <!-- Cards de veículos carregados via JS -->
             </div>
         </main>
     </div>
@@ -177,58 +64,82 @@
         function toggleCategories() {
             const dropdown = document.getElementById('categoriesDropdown');
             const icon = document.querySelector('.dropdown-icon');
-            
             dropdown.classList.toggle('show');
             icon.classList.toggle('rotated');
         }
 
-        // Fecha o dropdown se clicar fora dele
         document.addEventListener('click', function(event) {
             const dropdown = document.getElementById('categoriesDropdown');
             const button = document.querySelector('.categories-btn');
-            
             if (!button.contains(event.target)) {
                 dropdown.classList.remove('show');
                 document.querySelector('.dropdown-icon').classList.remove('rotated');
             }
         });
-    </script>
-    <script>
-    function atualizarBotaoLogin() {
-        const authSection = document.querySelector('.auth-section');
 
-        // Verifica se o usuário está logado
-        const logado = localStorage.getItem('usuarioLogado') === 'true';
+        function atualizarBotaoLogin() {
+            const authSection = document.querySelector('.auth-section');
+            const logado = localStorage.getItem('usuarioLogado') === 'true';
+            authSection.innerHTML = '';
 
-        // Limpa o conteúdo atual
-        authSection.innerHTML = '';
-
-        if (logado) {
-            // Cria botão de sair
-            const logoutBtn = document.createElement('a');
-            logoutBtn.href = '#';
-            logoutBtn.classList.add('login-btn');
-            logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> <span>Sair</span>';
-            logoutBtn.addEventListener('click', () => {
-                localStorage.removeItem('usuarioLogado'); // remove o login
-                location.reload(); // recarrega a página
-            });
-
-            authSection.appendChild(logoutBtn);
-        } else {
-            // Cria botão de login padrão
-            const loginBtn = document.createElement('a');
-            loginBtn.href = 'login.html';
-            loginBtn.classList.add('login-btn');
-            loginBtn.innerHTML = '<i class="fas fa-user"></i> <span>Entrar</span>';
-
-            authSection.appendChild(loginBtn);
+            if (logado) {
+                const logoutBtn = document.createElement('a');
+                logoutBtn.href = '#';
+                logoutBtn.classList.add('login-btn');
+                logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> <span>Sair</span>';
+                logoutBtn.addEventListener('click', () => {
+                    localStorage.removeItem('usuarioLogado');
+                    location.reload();
+                });
+                authSection.appendChild(logoutBtn);
+            } else {
+                const loginBtn = document.createElement('a');
+                loginBtn.href = 'login.html';
+                loginBtn.classList.add('login-btn');
+                loginBtn.innerHTML = '<i class="fas fa-user"></i> <span>Entrar</span>';
+                authSection.appendChild(loginBtn);
+            }
         }
-    }
 
-    // Executa ao carregar a página
-    document.addEventListener('DOMContentLoaded', atualizarBotaoLogin);
-</script>
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarBotaoLogin();
+            carregarVeiculos();
+        });
 
+        async function carregarVeiculos() {
+            try {
+                const response = await fetch('http://localhost:3000/veiculos');
+                const veiculos = await response.json();
+                const grid = document.getElementById('vehiclesGrid');
+                grid.innerHTML = '';
+
+                veiculos.forEach((v) => {
+                    const card = document.createElement('div');
+                    card.classList.add('vehicle-card');
+
+                    card.innerHTML = `
+                        <div class="vehicle-image">
+                            <img src="uploads/${v.imagem_url}" alt="${v.nome_modelo}" />
+                        </div>
+                        <div class="card-content">
+                            <h3>${v.nome_modelo} (${v.ano})</h3>
+                            <p>Placa: ${v.placa}</p>
+                            <p>KM: ${v.km}</p>
+                            <p>Categoria: ${v.categoria}</p>
+                            <p>Valor diária: R$ ${Number(v.valor_diaria).toFixed(2)}</p>
+                            <button class="choose-btn" onclick="chooseVehicle(${v.id})">ESCOLHER</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.error('Erro ao carregar veículos:', err);
+            }
+        }
+function chooseVehicle(id) {
+    window.location.href = `locacao.html?veiculoId=${id}`;
+}
+
+    </script>
 </body>
 </html>

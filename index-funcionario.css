@@ -120,29 +120,7 @@ body {
     padding: 1.5rem;
 }
 
-.categories-section {
-    position: relative;
-}
 
-.categories-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    border: none;
-    border-radius: 0.5rem;
-    color: white;
-    font-size: 1rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.categories-btn:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
 .add-veiculo-btn {
     width: 100%;
     margin-top: 1rem;
@@ -158,6 +136,24 @@ body {
 }
 
 .add-veiculo-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.gerar-relatorios-btn {
+    width: 100%;
+    margin-top: 1rem; /* espaçamento abaixo do botão de adicionar veículo */
+    padding: 0.75rem 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.gerar-relatorios-btn:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
 .dropdown-icon {

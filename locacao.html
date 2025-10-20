@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locação de Veículo</title>
+    <link rel="stylesheet" href="locacao.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>PARADA</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2>Confirme sua locação</h2>
+
+        <div class="vehicle-card">
+            <div class="vehicle-image">
+                <img id="veiculoImagem" src="" alt="Imagem do veículo">
+            </div>
+            <div class="card-content">
+                <h3 id="veiculoNome"></h3>
+                <p id="veiculoPlaca"></p>
+                <p id="veiculoKm"></p>
+                <p id="veiculoCategoria"></p>
+                <p id="veiculoValor"></p>
+            </div>
+        </div>
+
+        <form id="locacaoForm">
+            <div class="form-group">
+                <label for="nomeCliente">Nome do Cliente:</label>
+                <input type="text" id="nomeCliente" name="nomeCliente" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cpfCliente">CPF:</label>
+                <input type="text" id="cpfCliente" name="cpfCliente" required maxlength="11">
+            </div>
+
+            <div class="form-group">
+                <label for="dataInicio">Data de Início:</label>
+                <input type="date" id="dataInicio" name="dataInicio" required>
+            </div>
+
+            <div class="form-group">
+                <label for="dataFim">Data de Término:</label>
+                <input type="date" id="dataFim" name="dataFim" required>
+            </div>
+
+            <div class="form-group">
+                <label for="valorTotal">Valor Total (R$):</label>
+                <input type="text" id="valorTotal" name="valorTotal" readonly>
+            </div>
+
+            <button type="submit" class="confirm-btn">Confirmar Locação</button>
+        </form>
+    </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // Pega o parâmetro veiculoId da URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const veiculoId = urlParams.get('veiculoId');
+
+    if (!veiculoId) {
+        alert('Nenhum veículo foi selecionado');
+        return;
+    }
+
+    try {
+        // Busca o veículo selecionado
+        const response = await fetch('http://localhost:3000/veiculos');
+        const veiculos = await response.json();
+        const veiculo = veiculos.find(v => v.id == veiculoId);
+
+        if (!veiculo) {
+            alert('Veículo não encontrado');
+            return;
+        }
+
+        // Preenche as informações do veículo na tela
+        document.getElementById('veiculoImagem').src = `uploads/${veiculo.imagem_url}`;
+        document.getElementById('veiculoNome').textContent = `${veiculo.nome_modelo} (${veiculo.ano})`;
+        document.getElementById('veiculoPlaca').textContent = `Placa: ${veiculo.placa}`;
+        document.getElementById('veiculoKm').textContent = `KM: ${veiculo.km}`;
+        document.getElementById('veiculoCategoria').textContent = `Categoria: ${veiculo.categoria}`;
+        document.getElementById('veiculoValor').textContent = `Valor diária: R$ ${Number(veiculo.valor_diaria).toFixed(2)}`;
+
+        // Referências aos inputs
+        const dataInicioInput = document.getElementById('dataInicio');
+        const dataFimInput = document.getElementById('dataFim');
+        const valorTotalInput = document.getElementById('valorTotal');
+
+        // Atualiza o valor total automaticamente
+        function calcularValorTotal() {
+            const inicio = new Date(dataInicioInput.value);
+            const fim = new Date(dataFimInput.value);
+            if (inicio && fim && fim > inicio) {
+                const diffDias = Math.ceil((fim - inicio) / (1000 * 60 * 60 * 24));
+                valorTotalInput.value = (diffDias * veiculo.valor_diaria).toFixed(2);
+            } else {
+                valorTotalInput.value = '';
+            }
+        }
+
+        dataInicioInput.addEventListener('change', calcularValorTotal);
+        dataFimInput.addEventListener('change', calcularValorTotal);
+
+        // Envio do formulário
+        const form = document.getElementById('locacaoForm');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const nomeCliente = document.getElementById('nomeCliente').value;
+            const cpfCliente = document.getElementById('cpfCliente').value;
+            const dataInicio = dataInicioInput.value;
+            const dataFim = dataFimInput.value;
+            const valorTotal = valorTotalInput.value;
+
+            if (!dataInicio || !dataFim || !valorTotal) {
+                alert('Preencha corretamente as datas da locação.');
+                return;
+            }
+
+            try {
+                const res = await fetch('http://localhost:3000/locacao', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        veiculo_id: veiculo.id,
+                        nome_cliente: nomeCliente,
+                        cpf_cliente: cpfCliente,
+                        data_inicio: dataInicio,
+                        data_fim: dataFim,
+                        valor_total: valorTotal,
+                        nome_modelo: veiculo.nome_modelo,
+                        ano: veiculo.ano,
+                        placa: veiculo.placa,
+                        km: veiculo.km,
+                        categoria: veiculo.categoria,
+                        valor_diaria: veiculo.valor_diaria
+                    })
+                });
+
+                const result = await res.json();
+                if (result.success) {
+                    alert('Locação registrada com sucesso!');
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Erro ao registrar locação: ' + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Erro ao conectar com o servidor.');
+            }
+        });
+
+    } catch (err) {
+        console.error(err);
+        alert('Erro ao carregar os veículos.');
+    }
+});
+</script>
+
+</body>
+</html>

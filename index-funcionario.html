@@ -29,153 +29,41 @@
 
     <div class="main-container">
         <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-content">
-                <div class="categories-section">
-                    <button class="categories-btn" onclick="toggleCategories()">
-                        <span>Categorias</span>
-                        <i class="fas fa-chevron-down dropdown-icon"></i>
-                    </button>
-                    <a href="add-veiculo.html">
-                    <button class="add-veiculo-btn" onclick="adicionarVeiculo()">Adicionar Veículo</button>
-                    </a>
-                    <div class="categories-dropdown" id="categoriesDropdown">
-                        <ul class="categories-list">
-                            <li><a href="#" onclick="selectCategory('Hatch')">Hatch</a></li>
-                            <li><a href="#" onclick="selectCategory('SUV')">SUV</a></li>
-                            <li><a href="#" onclick="selectCategory('Sedan')">Sedan</a></li>
-                            <li><a href="#" onclick="selectCategory('Pickup')">Pickup</a></li>
-                            <li><a href="#" onclick="selectCategory('Minivan')">Minivan</a></li>
-                            <li><a href="#" onclick="selectCategory('Furgão')">Furgão</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </aside>
+<aside class="sidebar">
+    <div class="sidebar-content">
+        <a href="add-veiculo.html">
+            <button class="add-veiculo-btn" onclick="adicionarVeiculo()">Adicionar Veículo</button>
+        </a>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <div class="vehicles-grid">
-                <!-- Vehicle Card 1 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(1)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
+       <button class="gerar-relatorios-btn" onclick="gerarRelatorio()">
+    <i class="fas fa-file-alt"></i> Gerar Relatórios
+</button>
 
-                <!-- Vehicle Card 2 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(2)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
+    </div>
+</aside>
 
-                <!-- Vehicle Card 3 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(3)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 4 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(4)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 5 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(5)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 6 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(6)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 7 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(7)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 8 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(8)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vehicle Card 9 -->
-                <div class="vehicle-card">
-                    <div class="vehicle-image">
-                        <span class="image-placeholder">Veículo</span>
-                    </div>
-                    <div class="card-content">
-                        <button class="choose-btn" onclick="chooseVehicle(9)">ESCOLHER</button>
-                        <div class="price-placeholder">
-                            <span>Preço</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
     </div>
 
+    <script>
+        function gerarRelatorio() {
+    fetch('http://localhost:3000/relatorio/locacoes')
+    .then(response => response.blob())
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'relatorio_locacoes.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    })
+    .catch(err => {
+        console.error('Erro ao gerar relatório:', err);
+        alert('Erro ao gerar relatório.');
+    });
+}
+
+    </script>
     <script>
         function toggleCategories() {
             const dropdown = document.getElementById('categoriesDropdown');
